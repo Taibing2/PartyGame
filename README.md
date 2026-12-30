@@ -1,5 +1,7 @@
 # 聚会玩 · PartyGame
 
+**当前版本 / Current version** [`v0.1.0`](VERSION) · [首次聚会记录 / First playtest · `v0.0.1`](playtests/session-001.md)
+
 [中文](#中文) · [English](#english) · [匿名复盘 / Playtests](playtests/) · [贡献 / Contributing](CONTRIBUTING.md)
 
 ## 中文
