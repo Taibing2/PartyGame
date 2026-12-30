@@ -2,7 +2,7 @@
 
 | 场次 / Session | 试玩版本 / Version | 现场 / Setting |
 | --- | --- | --- |
-| [第一次聚会 · 001](session-001.md) | `v0.0.1` | 线下手机游玩，主要为 14 人和 8 人两段 / In person on phones, mainly 14 and 8 players |
+| [第一次聚会 · 001](session-001.md) | `v0.0.1` | 线下手机游玩，先有 13～15 人，后有 8 人在房、7～8 人在玩 / In person on phones, first 13–15 players, then 7–8 active in a room of 8 |
 
 一场聚会写一篇，记下当时怎么玩、大家做了哪些选择，方便以后对照不同版本。可以直接复制 [TEMPLATE.md](TEMPLATE.md)，用 `session-001.md` 这样的编号命名。一次聚会玩了几款，就在同一篇里按游戏分别记。
 

@@ -1,5 +1,9 @@
 # 一起做适合聚会的游戏 · Contributing
 
+## 提交说明
+
+每次推送时，提交标题用中英文概括同一项改动，中文在前，英文在后。示例为 `更新首次试玩记录 · Update the first playtest notes`。
+
 ## 提 Issue
 
 请说明是哪款游戏、用什么设备、几个人在玩、在哪一步出现了什么现象，以及你原本期待的结果。欢迎提不完整的想法。请勿贴真实站点、房间码、账号、玩家信息或原始日志。
@@ -12,6 +16,8 @@
 - 只提交源码、测试、说明和脱敏复盘。不要提交运行数据、部署配置实值、手机截图、打包文件或旧原型。
 
 ## English
+
+Use a bilingual commit title for every push. Describe the same change in Chinese first and English second, as in `更新首次试玩记录 · Update the first playtest notes`.
 
 For an issue, include the game, device type, player count, steps, observed result and expected result. Suggestions are welcome before you have a fix. Omit identifying information, room codes, deployment URLs and raw logs.
 

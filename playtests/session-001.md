@@ -4,18 +4,16 @@
 
 大家在线下聚会，用各自的手机一起玩。参与人数约 8～15 人，主要分成下面两段。
 
-| 参与人数 | 玩了什么 |
-| --- | --- |
-| 14 人 | Emoji 猜词 2 局，课桌冰壶（冰壶弹弹乐）、一眼丁真 |
-| 8 人 | 排挤小团体 2 局，Emoji 猜词 1 局，你画我猜 1 局 |
+| 参与人数         | 玩了什么                            |
+| ------------ | ------------------------------- |
+| 13~15 人      | Emoji 猜词 2 局，课桌冰壶（冰壶弹弹乐）、一眼丁真   |
+| 7（有一人挂机）~8 人 | 排挤小团体 2 局，Emoji 猜词 1 局，你画我猜 1 局 |
 
 ## 当时是怎么玩的
 
-**人齐了再开局。** 房间凑够了人数，还要等名单里的每个人都在线，房主才能开始游戏。
+**人齐了才能开局。** 房间凑够了人数，还要等名单里的每个人都在线，房主才能开始游戏。
 
-**画手的选择。** 8 个人玩《你画我猜》时，轮到自己画，最省心的办法就是挑一个最容易画的词，把最明显的特征画出来，让大家尽快猜到。按当时的作画和计分规则，选完词，画手就很少需要再做取舍了。
-
-有个选择值得留给画手。已经有人猜出来了，要不要再添一笔，让更多人看懂？如果多画这一笔也会改变自己的得分，画手就有理由先停一停，看看大家猜得怎么样。
+**画手的选择。** 8 个人玩《你画我猜》时，轮到自己画，直接就是挑一个最容易画的词，把最明显的特征画出来，让大家尽快猜到就行。按当时的作画和计分规则，画手要尽可能让所有人猜对，无须考虑任何问题。
 
 ## 留给以后对照
 
@@ -25,8 +23,23 @@
 
 ## English
 
-On 29 December 2026, about 8–15 people played `v0.0.1` together in person on their phones. The 14-player group played two matches of Emoji Rush, plus Tabletop Curling and Quick Glance. The 8-player group played two matches of Read the Room, one of Emoji Rush and one of Draw & Guess.
+**29 December 2026 · Version tested `v0.0.1`**
 
-Everyone on the roster had to be online to start. In Draw & Guess, the artist could pick the easiest word and draw its most obvious feature. There was little reason to hold back a clue.
+We played together in person, each on our own phone. Our group ranged from about 8 to 15 people, and we played in two main sessions.
 
-For comparison, `v0.1.0` keeps the same start rule. With seven guessers, the artist now earns 36 points if six get it right. If all seven or none get it, everyone scores zero for that round. Next time, watch what the artist does after the first correct guess. Do they add another clue or wait?
+| Players | Games played |
+| --- | --- |
+| 13–15 | Two games of Emoji Rush, plus Tabletop Curling and Quick Glance |
+| 7–8 active out of 8, with one player idle at times | Two games of Read the Room, one of Emoji Rush and one of Draw & Guess |
+
+### How we played
+
+**Everyone had to be online.** Even with enough people in the room, the host had to wait until everyone on the roster was online to start the game.
+
+**The artist’s choice.** In our eight-player game of Draw & Guess, you could just pick the easiest word and draw its most recognizable feature so everyone would guess it quickly. Under the drawing and scoring rules at the time, getting everyone to guess correctly was all the artist had to think about.
+
+### What to compare next time
+
+[`v0.1.0`](https://github.com/Taibing2/PartyGame/blob/v0.1.0/game/RULES.md#你画我猜) still requires everyone to be online at the start, but the scoring in Draw & Guess has changed. Take the same eight-player setup, with one artist and seven guessers. The artist earns the maximum 36 points if exactly six people guess correctly. If the seventh gets it too, everyone scores zero for the round. The same goes if nobody gets it.
+
+Next time, watch what the artist does after the first correct guess. Do they keep adding details or put the pen down for a moment to see how the others react?
