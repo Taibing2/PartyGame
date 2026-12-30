@@ -1,0 +1,471 @@
+/* 聚会玩 · 课间手册 */
+#party-seven{
+ --ink:#163f38;--dark:#133b35;--accent:#ffe5a0;--line:#dce3da;--paper:#f8f6ee;--white:#fffefa;--faint:#556e66;
+ --pale:#edf3ec;--orange:#df633d;--gap:14px;--pad:23px;--round:22px;
+ color:var(--ink);background:var(--paper);min-height:100vh;overflow-wrap:anywhere;
+ font:16px/1.55 "PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+ font-variant-numeric:tabular-nums;-webkit-text-size-adjust:100%;
+ padding:env(safe-area-inset-top) env(safe-area-inset-right) max(22px,env(safe-area-inset-bottom)) env(safe-area-inset-left)
+}
+#party-seven *,#party-seven *::after,#party-seven *::before{box-sizing:border-box}
+#party-seven [hidden]{display:none!important}
+#party-seven :is(h1,h2,h3,p){margin:0}
+#party-seven :is(h1,h2,h3){line-height:1.34;font-weight:760;letter-spacing:-.025em;text-wrap:balance}
+#party-seven h2{font-size:24px}
+#party-seven h3{font-size:18px}
+#party-seven a{color:inherit;text-decoration:none}
+#party-seven :is(button,select,input,textarea){font:inherit;color:inherit;min-height:44px;min-width:0;max-width:100%}
+#party-seven :is(button,select,input,summary,a){-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#party-seven :is(button,summary,select){cursor:pointer}
+#party-seven button{background:transparent;border:none;font-weight:650}
+#party-seven :is(input,textarea,select){border:1.25px solid #bccfc4;border-radius:12px;background:#fff;padding:10px 13px;font-size:16px}
+#party-seven textarea{width:100%;resize:vertical;display:block}
+#party-seven :is(input,textarea,select):focus{outline:none;border-color:#1d7561;box-shadow:0 0 0 3px #22706017}
+#party-seven :is(summary,button,a):focus-visible{outline:3px solid #287e6d;outline-offset:2px}
+#party-seven input[type=range]{accent-color:#186352;padding:0;width:100%;margin:0;box-shadow:none;background:none;border:0;cursor:pointer}
+#party-seven button:disabled{opacity:.43;cursor:default}
+#party-seven :is(button,a,canvas){-webkit-user-select:none;user-select:none}
+#party-seven canvas{max-width:100%;display:block;height:auto}
+#party-seven canvas.touch{touch-action:none;cursor:crosshair;-webkit-touch-callout:none}
+#party-seven .game-btn{
+ background:#fff;border:1px solid #c8d5cb;display:inline-flex;align-items:center;justify-content:center;
+ min-height:48px;min-width:44px;gap:7px;font-weight:670;border-radius:13px;
+ padding:10px 15px;color:var(--ink);line-height:1.38;
+ transition:background-color .16s,border-color .16s,transform .14s,box-shadow .16s
+}
+#party-seven .small{min-height:44px;padding:8px 12px;font-size:14px;border-radius:12px}
+#party-seven .quiet{border:0;background:none;padding-inline:7px}
+#party-seven .game-btn:is(.primary,[aria-pressed=true]){color:#fffef6;background:var(--ink);border-color:var(--ink)}
+#party-seven .game-btn.primary{box-shadow:0 2px 0 #163c3324}
+#party-seven :is(a,button):not(:disabled):active{transform:scale(.978)}
+#party-seven .glyph{width:19px;height:19px;flex:none;display:inline-block;vertical-align:middle}
+#party-seven .glyph path{pointer-events:none}
+@media(hover:hover){
+ #party-seven .game-btn:not(:disabled,:active,[aria-pressed=true],.primary):hover{background:#eef5ee;border-color:#9ab5a6}
+ #party-seven .primary:not(:disabled):hover{background:#245b4e}
+ #party-seven .box:hover{transform:translateY(-3px);box-shadow:0 8px 23px #163e3910;border-color:#bdcec0}
+}
+#party-seven :is(nav,main){width:min(calc(100% - 38px),1040px);margin:auto}
+#party-seven nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:6px}
+#party-seven .brand{display:inline-flex;align-items:center;gap:7px;font-size:22px;letter-spacing:-.065em;font-weight:850;min-height:44px;white-space:nowrap}
+#party-seven .brand .school-mark{display:block;flex:none;width:32px;height:32px}
+#party-seven .nav-actions{display:flex;align-items:center;gap:9px}
+#party-seven nav select{min-height:44px;padding:5px 8px;font-size:16px;background:transparent;border-color:#ccd6cc}
+#party-seven :is(#round,.inside,#confirmChange){width:min(100%,760px);margin-inline:auto;min-width:0}
+#party-seven #round{scroll-margin-top:max(6px,env(safe-area-inset-top))}
+#party-seven #confirmChange{padding:0 10px;position:sticky;top:6px;z-index:4}
+#party-seven main{padding-bottom:16px}
+#party-seven details summary{min-height:44px;display:flex;align-items:center;font-size:15px;font-weight:620}
+#party-seven summary::-webkit-details-marker{display:none}
+#party-seven summary:before{content:'＋';margin-right:9px;flex:none;font-size:17px}
+#party-seven details[open] summary:before{content:'−'}
+#party-seven .titlebar{min-height:56px;margin-bottom:8px}
+#party-seven .titlebar h2{display:flex;align-items:center;gap:9px;font-size:21px}
+#party-seven .titlebar h2 i{display:block;width:14px;height:19px;border:1.5px solid var(--ink);border-radius:4px;background:var(--accent);transform:rotate(-8deg)}
+#party-seven .titlebar .row{gap:2px}
+#party-seven .titlebar .glyph{width:16px}
+#party-seven :is(.panel,.box){min-width:0;background:var(--white);border:1px solid var(--line);border-radius:var(--round);padding:var(--pad);box-shadow:0 3px 0 #193e3806,0 6px 20px #173e3503}
+#party-seven .stack{display:flex;flex-direction:column;min-width:0;gap:var(--gap)}
+#party-seven :is(.row,.between,header,.field-row){display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+#party-seven :is(.between,header,.field-row){justify-content:space-between}
+#party-seven :is(.stack,.row,.between,.gap,header,.grid2,.grid3)>*{min-width:0}
+#party-seven .row.compact{gap:6px}
+#party-seven .row.compact .game-btn{min-width:44px}
+#party-seven :is(.gap,.grid2,.grid3,.counts,.shelf,.word-slip){display:grid;gap:10px;min-width:0;grid-template-columns:minmax(0,1fr)}
+#party-seven :is(.grid2){grid-template-columns:repeat(2,minmax(0,1fr))}
+#party-seven :is(.grid3,.counts){grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+#party-seven :is(.light,.counts>div){background:#f1f4ee;padding:12px;border-radius:13px}
+#party-seven .note{padding:13px 15px;border-radius:14px;background:#e6f3ea;color:#214c3e}
+#party-seven .pill{font-size:14px;padding:5px 11px;border-radius:40px;color:#214b40;background:#e6f2e9;font-weight:680}
+#party-seven .tag{font-weight:680;font-size:14px}
+#party-seven :is(.muted,.smalltip){font-size:14px;color:var(--faint)}
+#party-seven .counts>div{text-align:center;font-size:14px;color:var(--faint)}
+#party-seven .counts>div:nth-child(2){background:var(--accent)}
+#party-seven .counts b{display:block;margin-top:3px;color:var(--ink);font-size:20px}
+#party-seven .score{font-weight:740;font-size:21px}
+#party-seven .line{height:7px;background:#eaf0e9;border-radius:12px;overflow:hidden}
+#party-seven .line i{display:block;height:100%;background:#ee8658;border-radius:inherit}
+#party-seven .wide-input{width:100%}
+#party-seven .choice{justify-content:flex-start;text-align:left;font-size:18px;min-height:58px;gap:13px}
+#party-seven .letter{display:grid;place-items:center;border-radius:10px;flex:none;width:33px;height:33px;background:var(--accent);font-size:15px;font-weight:760}
+#party-seven .choice .glyph{margin-left:auto}
+#party-seven .field-row select{min-width:46%}
+#party-seven .intro{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--accent);border-radius:16px;padding:22px;overflow:hidden}
+#party-seven .intro p{margin-top:8px;max-width:26em;font-size:15px}
+#party-seven .intro .art{width:33%;max-width:192px;flex:none}
+#party-seven .lead{background-color:#ffe4a3;background-image:linear-gradient(#a47b2811 1px,transparent 1px),linear-gradient(90deg,#a47b2811 1px,transparent 1px);background-size:22px 22px;display:flex;align-items:center;position:relative;overflow:hidden;border-radius:24px;padding:27px 34px;margin-bottom:19px}
+#party-seven .lead h1{font-size:clamp(30px,4vw,43px);font-weight:840;letter-spacing:-.055em}
+#party-seven .lead p{margin-top:7px}
+#party-seven .flight{position:absolute;right:2%;width:37%;max-height:94%}
+#party-seven .shelf{grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+#party-seven .box{grid-column:span 3;overflow:hidden;padding:0;display:flex;flex-direction:column;transition:transform .18s,box-shadow .18s,border-color .18s}
+#party-seven .box:nth-child(-n+3){grid-column:span 4}
+#party-seven .plate{background:var(--accent);height:124px;display:grid;place-items:center;overflow:hidden}
+#party-seven .plate .art{width:100%;height:100%;max-height:117px}
+#party-seven .cover-text{padding:14px 17px 17px}
+#party-seven .cover-text h3{display:flex;align-items:center;justify-content:space-between;gap:4px;font-size:20px;margin:5px 0 7px}
+#party-seven .cover-text .glyph{opacity:.6;width:17px}
+#party-seven .cover-text p{font-size:14px;line-height:1.52;color:#435e56}
+#party-seven .kicker{font-size:13px;color:var(--faint);font-weight:600}
+
+
+/* 冰面 */
+#party-seven .stat-row{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:15px;font-weight:640}
+#party-seven .stat-row span:not(:first-child){padding-left:12px;border-left:1px solid #c0d0ca}
+#party-seven canvas.rink{width:min(100%,552px);margin-inline:auto;border:1px solid #c6dcdc;border-radius:16px}
+#party-seven :is(.team-tabs,.aim-row,.play-controls,.page-nav){display:flex;align-items:center;gap:8px}
+#party-seven .aim-row .game-btn{flex:1 0 44px;min-width:44px;min-height:46px;padding:6px}
+#party-seven .aim-row .primary{flex-grow:1.8;min-width:64px}
+#party-seven .play-controls input{flex:1;min-width:0}
+#party-seven .team-tabs{display:grid;grid-template-columns:repeat(var(--teams),minmax(0,1fr))}
+#party-seven .team-tabs button{padding:6px 3px}
+#party-seven .team-tabs button[aria-pressed=true]{color:var(--ink);background:#eef6ef;border:1.5px solid currentColor}
+#party-seven .team-tag{white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+#party-seven .team-tag i{font-style:normal;font-weight:800;font-size:1.06em;color:var(--team)}
+/* 手绘 */
+#party-seven .gameimg{width:min(100%,600px);margin-inline:auto;border:1px solid #cbd8d0;border-radius:15px;background:#fffefa}
+#party-seven .pad{display:grid;grid-template-columns:minmax(0,1fr);gap:9px}
+#party-seven .paperboard{width:min(100%,600px);min-width:0;margin:auto;box-shadow:0 0 0 1.5px #cbd9cf,0 4px 10px #173e3406;border-radius:15px;overflow:hidden}
+#party-seven .paperboard canvas{width:100%}
+#party-seven .instruments{width:min(100%,600px);margin:auto;min-width:0}
+#party-seven :is(.paints,.tools){display:grid;grid-template-columns:repeat(8,minmax(0,1fr));align-items:center}
+#party-seven .instruments button{min-height:44px;min-width:0;display:grid;place-items:center;padding:0}
+#party-seven .paints i{width:26px;height:26px;display:grid;place-items:center;border:2px solid #fffefa;border-radius:50%;box-shadow:0 0 0 1px #123f3418}
+#party-seven .paints .glyph{display:none;width:16px;height:16px;stroke-width:3;stroke:white}
+#party-seven .paints [aria-pressed=true] i{box-shadow:0 0 0 2px var(--ink)}
+#party-seven .paints [aria-pressed=true] .glyph{display:block}
+#party-seven .tools{grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;margin-top:6px;padding:4px;border-radius:16px;background:#edf2eb}
+#party-seven .tools button{font-size:13px;font-weight:600;gap:3px;line-height:1.25;min-height:53px;border-radius:11px;align-content:center}
+#party-seven .tools [aria-pressed=true]{background:var(--ink);color:white}
+#party-seven .tools [data-tool="5"]:enabled{color:#ad4d32}
+#party-seven .tools button:disabled{opacity:.34}
+#party-seven .time,#party-seven .subject{display:inline-flex;align-items:center;gap:8px}
+#party-seven .time{font-size:18px}
+#party-seven .urgent{color:#b43c27}
+#party-seven .subject .glyph{width:23px;height:23px}
+#party-seven #typeGuess input{flex:1;min-width:0;min-height:48px}
+#party-seven #typeGuess .game-btn{flex-shrink:0}
+#party-seven #reply{flex:1}
+#party-seven .panel:has(#typeGuess:focus-within) .gameimg,#party-seven .panel:has([data-act=pass]):has(input:focus) .gameimg{max-width:min(100%,600px,calc(var(--visible-height,100dvh) * .78))}
+#party-seven .page-card{display:grid;gap:10px;border:1px solid #dce2d9;background:#faf8f1;border-radius:16px;padding:14px}
+#party-seven .steps{display:flex;gap:5px}
+#party-seven .steps i{flex:1;border-radius:6px;background:#e8ede6;height:6px}
+#party-seven .steps .passed{background:#569481}
+#party-seven .steps .current{background:var(--orange)}
+#party-seven .relay-prompt{font-size:21px;padding-left:12px;border-left:5px solid #b6aadb}
+#party-seven .page-nav .game-btn{flex:1;padding:8px 3px;min-height:46px}
+#party-seven .page-nav .glyph{width:15px}
+#party-seven .page-dots{display:flex;justify-content:center;gap:5px;flex-wrap:wrap}
+#party-seven .page-dots .small{flex:0 0 44px;padding:0}
+#party-seven #openpage{background:#fffefa;border-radius:14px;overflow:hidden}
+#party-seven .leaf-card{width:min(100%,600px);margin:auto;aspect-ratio:10/7;padding:24px;text-align:center;border:1px solid #d8d2e4;border-radius:14px;background:repeating-linear-gradient(0deg,#faf8ff 0 29px,#ebe5fa 29px 30px)}
+#party-seven .leaf-card h2{font-size:clamp(18px,5vw,29px);line-height:1.6}
+#party-seven .eyebox{display:grid;gap:4px;grid-template-columns:repeat(var(--cols),minmax(0,1fr));width:min(100%,380px);margin:auto}
+#party-seven #round .eyebox .game-btn{padding:0;aspect-ratio:1;min-width:0;min-height:44px;background-color:#e3f3f0;font-size:24px;border-radius:12px;width:100%;border-color:#cfded8}
+#party-seven #round .eyek6 .game-btn{border-radius:50%}
+#party-seven .eyebox canvas{width:100%}
+#party-seven #goal{min-height:1.6em}
+#party-seven #actions:empty{display:none}
+#party-seven #actions .grid3 .game-btn{padding-inline:4px}
+#party-seven #arena{min-width:0}
+@media(max-width:860px){
+ #party-seven .shelf{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #party-seven .shelf .box:nth-child(n){grid-column:span 1}
+ #party-seven .box:last-child{grid-column:1/-1}
+ #party-seven{--pad:17px;--round:19px}
+}
+@media(max-width:660px){
+ #party-seven{--pad:14px;--round:17px;--gap:12px}
+ #party-seven :is(nav,main){width:calc(100% - 24px)}
+ #party-seven nav{min-height:62px}
+ #party-seven .nav-actions{gap:6px}
+ #party-seven .brand{font-size:20px;gap:5px}
+ #party-seven .brand .school-mark{width:28px;height:28px}
+ #party-seven .lead{padding:18px;margin-bottom:14px;border-radius:18px}
+ #party-seven .lead h1{font-size:25px}
+ #party-seven .lead p{max-width:15em;font-size:13px;margin-top:5px}
+ #party-seven .flight{width:32%;right:1%}
+ #party-seven .shelf{grid-template-columns:minmax(0,1fr);gap:11px}
+ #party-seven .box{display:grid;grid-template-columns:29% minmax(0,1fr)}
+ #party-seven .plate{height:auto;position:relative}
+ #party-seven .plate .art{position:absolute;width:128%;max-width:none;left:-14%;top:50%;transform:translateY(-50%)}
+ #party-seven .cover-text{padding:11px 13px}
+ #party-seven .cover-text h3{font-size:18px;margin:2px 0 4px}
+ #party-seven .cover-text p{font-size:14px}
+ #party-seven .kicker{font-size:12px}
+ #party-seven .intro{padding:16px 14px;gap:3px}
+ #party-seven .intro .art{width:29%}
+ #party-seven .intro p{font-size:14px}
+ #party-seven h2{font-size:21px}
+ #party-seven .titlebar{min-height:46px;gap:5px}
+ #party-seven .titlebar h2{font-size:19px;gap:7px}
+ #party-seven .counts>div{padding:9px 3px}
+ #party-seven .counts b{font-size:18px}
+ #party-seven .grid2{gap:8px}
+ #party-seven .stat-row{font-size:14px;gap:5px 8px}
+ #party-seven .stat-row span:not(:first-child){padding-left:8px}
+ #party-seven .team-tabs{gap:4px}
+ #party-seven .team-tabs[style*="--teams:4"]{grid-template-columns:1fr 1fr}
+ #party-seven .aim-row{gap:5px}
+ #party-seven .grid3 label select{padding-inline:5px}
+}
+@media(max-width:406px){
+ #party-seven .paints{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #party-seven .tools{gap:1px;padding:2px}
+ #party-seven .titlebar .game-btn{padding-inline:4px;gap:4px}
+ #party-seven .grid2 .game-btn{padding-inline:7px}
+}
+@media(max-width:362px){
+ #party-seven{--pad:11px;--gap:10px}
+ #party-seven .titlebar h2{font-size:17px}
+ #party-seven :is(nav,main){width:calc(100% - 18px)}
+ #party-seven .titlebar .glyph{display:none}
+ #party-seven .tools button{font-size:12px}
+ #party-seven .brand{font-size:18px}
+ #party-seven nav .small{padding:6px 9px}
+ #party-seven .intro .art{width:24%}
+ #party-seven .intro{padding:13px 10px}
+ #party-seven .cover-text h3{font-size:17px}
+ #party-seven .cover-text p{font-size:13px}
+ #party-seven .lead{padding:14px 12px}
+ #party-seven .lead h1{font-size:22px}
+ #party-seven .flight{width:27%}
+ #party-seven .team-tabs{grid-template-columns:1fr 1fr}
+ #party-seven .page-nav .glyph{display:none}
+ #party-seven .grid3{gap:4px}
+}
+@media(max-height:760px){
+ #party-seven{--gap:10px}
+ #party-seven #arena .eyebox{max-width:min(100%,max(270px,calc(100dvh - 225px)))}
+ #party-seven #round canvas.rink{width:min(100%,max(265px,calc((100dvh - 214px) * 1.06)))}
+ #party-seven .paperboard{max-width:max(260px,calc((100dvh - 315px) * 1.42))}
+ #party-seven .panel:has(#clock) .gameimg{max-width:min(100%,600px,calc(100dvh - 150px))}
+}
+@media(max-height:535px) and (orientation:landscape) and (min-width:520px){
+ #party-seven .pad{grid-template-columns:minmax(0,1.6fr) minmax(184px,1fr);align-items:center}
+ #party-seven .pad .paperboard{max-width:min(430px,100dvh)}
+ #party-seven .pad .paints{grid-template-columns:repeat(4,1fr)}
+ #party-seven .pad .tools{grid-template-columns:repeat(3,1fr)}
+ #party-seven .panel:has(#arena),#party-seven .panel:has(>.rink){display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);align-content:start;align-items:center}
+ #party-seven .panel:has(#arena)>#arena,#party-seven #round .panel>canvas.rink{grid-column:1;grid-row:1 / span 5}
+ #party-seven .panel:has(>.rink) #scores{grid-column:1/-1}
+ #party-seven #arena .eyebox{max-width:min(100%,max(260px,calc(100dvh - 48px)))}
+ #party-seven #round .panel>canvas.rink{width:min(100%,max(220px,calc((100dvh - 40px) * 1.06)))}
+ #party-seven .team-tabs{grid-template-columns:1fr 1fr}
+ #party-seven .aim-row{flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:reduce){#party-seven *{transition:none!important;scroll-behavior:auto!important}}
+
+
+#party-seven #focus{scroll-margin-top:10px}
+#party-seven .line i.urgent{background:#be472c}
+#party-seven .time{font-variant-numeric:tabular-nums;white-space:nowrap}
+#party-seven .blank-leaf{background:#fffefa}
+#party-seven #idea{font-size:17px;flex:1 1 125px}
+#party-seven #round :is(.relay-prompt,.leaf-card h2,#reply){overflow-wrap:anywhere}
+#party-seven #round .line+.relay-prompt{font-size:clamp(17px,4.7vw,21px)}
+@media(max-height:720px) and (orientation:portrait){
+ #party-seven #round .panel:has(#clock){gap:9px}
+ #party-seven #round .panel:has(#clock) .paperboard{max-width:max(260px,min(100%,calc(100svh - 205px)))}
+}
+/* 现场看题和放映 */
+#party-seven .take-two{padding:14px 16px;border-radius:15px;background:#edf6ee;display:grid;gap:9px;font-weight:650}
+#party-seven .spreads{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,152px),1fr));gap:10px;margin-top:12px}
+#party-seven .leaf-mini{display:grid;grid-template-rows:auto 1fr;align-items:center;justify-items:stretch;padding:9px;gap:6px;border:1px solid #cbd9ce;background:#fffefa;min-height:118px;min-width:0;white-space:normal}
+#party-seven .leaf-mini small{font-size:13px;text-align:left;border-bottom:1px dashed #ded9cc;padding-bottom:4px}
+#party-seven .leaf-mini.by-me{background:#fbf8ff;border-color:#a59ec9}
+#party-seven .leaf-mini b{font-size:15px;overflow-wrap:anywhere}
+#party-seven .leaf-mini em{color:var(--faint);font-weight:500}
+#party-seven #round .leaf-mini canvas{width:100%;border:0;border-radius:4px;max-width:100%;height:auto}
+#party-seven #openpage{scroll-margin-top:6px}
+#party-seven #round .line i{transform-origin:left}
+#party-seven .take-two .smalltip{font-weight:500;min-height:22px}
+#party-seven .take-two .row{gap:6px}
+#party-seven .take-two .game-btn{flex:1 0 auto;padding:5px 9px;min-height:44px}
+#party-seven .panel:has(.eyek2) #goal,#party-seven .panel:has(.eyek6) #goal{min-height:3.1em}
+#party-seven #round .eyek2{gap:3px}
+#party-seven #round .eyek2 .game-btn{min-height:0;aspect-ratio:1}
+#party-seven .row:has([data-act=moment][hidden]){display:none}
+#party-seven .game-btn:focus-visible,#party-seven summary:focus-visible{outline:3px solid #2f897b;outline-offset:3px}
+#party-seven .word-slip .choice .glyph{margin-left:auto}
+#party-seven .panel:has(.pad) .time{flex-shrink:0}
+#party-seven .panel:has(.pad) .subject{display:flex;gap:6px;align-items:center}
+#party-seven .play-controls{position:relative}
+#party-seven #round [data-act="pass"]{min-height:48px}
+#party-seven #round .relay-prompt{font-size:clamp(17px,4.7vw,22px)}
+#party-seven .slip-tabs{position:sticky;top:0;z-index:2;background:#fffefaf7;padding:4px 0;border-bottom:1px solid var(--line)}
+#party-seven .slip-tabs button{flex:1 0 auto;padding:6px 10px}
+@media(max-width:520px){
+ #party-seven .spreads{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ #party-seven .leaf-mini{padding:7px}
+ #party-seven .take-two{padding:10px}
+ #party-seven .take-two .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ #party-seven .take-two .row:has(button:nth-child(5)){grid-template-columns:repeat(4,minmax(0,1fr))}
+ #party-seven .take-two .row button{padding-inline:2px}
+ #party-seven .take-two .row button:last-child{grid-column:1/-1}
+ #party-seven #round .slip-tabs{display:grid;grid-template-columns:auto 1.3fr 1.3fr 1.2fr;gap:4px}
+ #party-seven #round .slip-tabs button{white-space:nowrap;min-width:0;padding:3px 4px;font-size:13px}
+ #party-seven .panel:has(#typeGuess:focus-within) .gameimg,#party-seven .panel:has([data-act=pass]):has(input:focus) .gameimg{max-width:min(100%,max(175px,calc((var(--visible-height,100dvh) - 182px)*1.42)))}
+}
+@media(orientation:landscape) and (max-height:540px){
+ #party-seven .panel:has(>.rink) #alt{grid-column:1/-1}
+}
+@media(prefers-reduced-motion:no-preference){
+ #party-seven .fault:not([hidden]){animation:unfoldSlip .21s ease-out}
+ @keyframes unfoldSlip{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+}
+#party-seven #nick{width:clamp(96px,28vw,144px);padding:7px 10px;font-size:16px}
+#party-seven #player{display:inline-flex;align-items:center;gap:8px;font-weight:650;font-size:15px;max-width:64%;text-align:right}
+#party-seven #player:before{content:"";width:8px;height:8px;background:#389571;border-radius:50%;flex:none}
+#party-seven #check{color:#a23724}
+#party-seven .strip{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;text-align:center}
+#party-seven .strip div{border-radius:13px;background:#f1eff8;padding:11px 0;font-size:14px}
+#party-seven .strip div:nth-child(even){background:#ffe9c8}
+#party-seven .strip b{display:block;font-size:21px}
+#party-seven .ice-ranks{display:grid;gap:3px}
+#party-seven .ice-ranks>div{display:grid;grid-template-columns:1.25fr 1.18fr 1fr .83fr;align-items:center;text-align:right;padding:8px;border-bottom:1px solid #e6ebe3}
+#party-seven .ice-ranks>div>:first-child{text-align:left}
+#party-seven .ice-ranks>div:first-child{font-size:14px;color:var(--faint)}
+#party-seven .ice-ranks .my-team{background:#e4f5ed;border-radius:10px;border:0}
+#party-seven .ice-list{display:grid;grid-template-columns:minmax(0,1fr) 25% auto;padding:7px 2px;border-bottom:1px dashed var(--line)}
+#party-seven .ice-legend,#party-seven .ice-call{display:flex;gap:8px;flex-wrap:wrap;font-size:15px}
+#party-seven .ice-legend b{background:#f6f1df;padding:7px 15px;border-radius:14px}
+#party-seven .ice-legend b+b{background:#e2f3ef}
+#party-seven #report{font-size:15px}
+#party-seven .transport,#party-seven .quad{display:grid;gap:7px;grid-template-columns:1.5fr 1fr 1fr}
+#party-seven .transport .game-btn,#party-seven .quad .game-btn{padding-inline:3px}
+#party-seven .quad{grid-template-columns:repeat(4,1fr)}
+#party-seven .quad button{font-size:24px;min-height:58px}
+#party-seven .tailor{border-block:1px solid var(--line);padding:1px 5px}
+#party-seven .tailor select{font-size:16px}
+#party-seven .tailor .grid2{margin-top:12px}
+#party-seven .film-cards button{flex:1 0 44px}
+#party-seven #where{font-size:16px}
+#party-seven .prompt-card{display:grid;gap:18px;padding:clamp(22px,5vw,43px) clamp(14px,5vw,34px);background:var(--accent);border-radius:16px;margin-bottom:4px}
+#party-seven .prompt-card span{font-weight:650}
+#party-seven .prompt-card h2{font-size:clamp(23px,5vw,35px);line-height:1.5;text-wrap:pretty}
+#party-seven #arena button{transition:transform .09s}
+#party-seven .quick-result{display:grid;gap:4px;max-height:min(40dvh,425px);overflow:auto}
+#party-seven .quick-result .between{padding:9px;font-size:15px;border-bottom:1px solid var(--line)}
+#party-seven #actions .grid2 button{font-size:18px;min-height:54px}
+#party-seven #round .eyebox:not(.eyek2,.eyek6) button{font-size:clamp(24px,6vw,38px)}
+#party-seven [data-game=estimate] .panel:has(#arena){gap:10px}
+#party-seven [data-game=estimate] .line i{transition:none}
+#party-seven [data-game=estimate] .prompt-card span:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:currentColor;margin-right:8px}
+#party-seven [data-game=estimate] .panel:has(.prompt-card) .urgent{color:var(--ink)}
+#party-seven [data-game=estimate] .panel:has(.prompt-card) .line i{background:#427d8a}
+@media(max-width:460px){
+ #party-seven .ice-ranks>div{font-size:14px;padding-inline:4px}
+ #party-seven .ice-ranks>div:first-child{font-size:13px}
+ #party-seven .ice-list .team-tag{font-size:14px}
+ #party-seven .tailor select{padding-inline:3px}
+ #party-seven .panel:has([data-act=costume]) .row.compact:not(.film-cards) .game-btn{flex:1 0 auto}
+ #party-seven #look:not(:empty){margin:auto}
+ #party-seven .panel:has(.eyek2){padding-inline:9px}
+}
+@media(max-width:362px){
+ #party-seven #nick{width:86px} #party-seven .brand{gap:3px}
+ #party-seven .film-cards button{padding-inline:5px}
+ #party-seven .team-tag{gap:3px}
+ #party-seven #where{font-size:14px}
+}
+@media(max-height:705px){
+ #party-seven #arena .gameimg{max-width:min(100%,max(225px,calc((100svh - 340px) * 1.5)))}
+}
+@media(max-height:535px) and (orientation:landscape) and (min-width:520px){
+ #party-seven #arena .gameimg{max-width:min(100%,calc((100dvh - 52px) * 1.5))}
+ #party-seven .panel:has(.pad):has([data-act=costume]) .pad:has(.instruments[hidden]){grid-template-columns:1fr}
+}
+/* 快闪挑战 */
+#party-seven .example-turn{max-width:16em;background:#ffffffa6;border-radius:12px;padding:10px 18px;font-size:18px;line-height:1.65}
+#party-seven .bird-num{display:block;text-align:center;padding:12px;border-radius:18px;background:#e0f2ed;font-size:42px;font-weight:750}
+#party-seven .digits{width:min(100%,366px);margin:auto}
+#party-seven #actions .digits .game-btn{font-size:20px;min-height:54px;padding:7px 4px}
+#party-seven #round .eyek3{gap:4px;max-width:min(100%,386px)}
+#party-seven #round .eyek3 .game-btn{min-height:0;min-width:0;border-radius:10px}
+#party-seven .panel:has(.eyek3),#party-seven .panel:has(.memory25){padding-inline:clamp(8px,2vw,18px)}
+#party-seven #round .eyek6{gap:6px}
+#party-seven #round .eyek6 button.burst{background:#e9efea;color:#839089;border-style:dashed;opacity:.52}
+#party-seven #round .eyek6 button.misstep{background:#ffb097;border:2px solid #b33317;color:#872204}
+#party-seven .bubble-meta{display:flex;justify-content:space-between;font-size:19px}
+#party-seven .bubble-meta output{font-weight:750;color:#ba4826}
+#party-seven .sequence{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px;max-width:470px;margin:auto}
+#party-seven .sequence b{padding:6px 1px;border:1px solid #d1e2dc;background:#f1f3ec;border-radius:8px}
+#party-seven .sequence b.here{background:#ffcb62;border-color:#c17c30;box-shadow:0 3px #bd7028}
+#party-seven .sequence b.good{background:#bde7ce}
+#party-seven .sequence b.bad{background:#ffbdbb}
+#party-seven .sequence svg{width:100%;display:block}
+#party-seven .compass,#party-seven .cloth{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:0 auto;width:min(100%,365px);align-items:center}
+#party-seven .compass{width:min(100%,282px)}
+#party-seven .compass svg{display:block;width:clamp(22px,7vw,33px)}
+#party-seven .compass .game-btn{height:clamp(52px,10dvh,80px);padding:6px;background:#edf6f1;border-radius:18px}
+#party-seven .compass output,#party-seven .cloth b{text-align:center;font-weight:700}
+#party-seven #arena:has(.cup-buttons){position:relative;width:min(100%,600px);margin:auto}
+#party-seven #arena:has(.cup-buttons) .gameimg{width:100%;max-width:100%}
+#party-seven .cup-buttons{position:absolute;inset:27% 0;display:grid;grid-template-columns:repeat(5,1fr)}
+#party-seven .cup-buttons .game-btn{width:100%;background:transparent;border:0;padding:0}
+#party-seven #round .memory25{gap:5px;max-width:min(100%,360px)}
+#party-seven #round .memory25 button{padding:3px;border-radius:11px;background:#fff8dd;min-height:0}
+#party-seven .memory25 button svg{display:block;width:78%;height:78%}
+#party-seven .memory25 i{display:block;width:27%;aspect-ratio:1;background:#c6e2da;border-radius:30%;transform:rotate(45deg)}
+#party-seven #round .memory25 button:has(i){background:#31766d;border-color:#266156}
+#party-seven #round .memory25 button.matched{background:#c4efcc;border-color:#30976b;opacity:1}
+#party-seven #round .memory25 button.unfound{background:#ffdb75}
+#party-seven .memory25 button.filler svg{opacity:.42}
+#party-seven .cloth .game-btn{aspect-ratio:1;width:100%;min-height:0;min-width:0;padding:0;background:#eff5ef;border:1px solid #d1e2dc}
+#party-seven .cloth svg{display:block;width:100%;height:100%}
+#party-seven .cloth .game-btn.longest{background:#d7f7d8;box-shadow:inset 0 0 0 3px #157451}
+#party-seven .cloth .game-btn.wrongbar{background:#ffddd5}
+@media(max-height:550px) and (orientation:landscape){
+ #party-seven .panel:has(.cloth),#party-seven .panel:has(.memory25),#party-seven .panel:has(.eyek3){grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ #party-seven #round #arena :is(.cloth,.memory25,.eyek3,.eyek6){max-width:min(100%,calc(100dvh - 44px))}
+ #party-seven .compass .game-btn{height:46px}
+ #party-seven #actions .digits .game-btn{font-size:16px;min-height:42px;padding:3px}
+}
+
+@media (min-width:520px) and (max-height:535px) and (orientation:landscape){
+ #party-seven .panel:has(#slip){display:grid;gap:7px 14px;padding:12px 15px;align-items:start}
+ #party-seven .panel:has(#slip)>label{gap:4px}
+}
+#party-seven #arena .cup-buttons button.game-btn{background:transparent;border:0;box-shadow:none}
+#party-seven #arena .cup-buttons button.game-btn:focus-visible{outline-offset:-3px}
+#party-seven .look-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;width:100%}
+#party-seven .look-tabs button{border:1px solid #d3e1d9;border-radius:15px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;min-height:48px;height:auto;background:#fafcf8;color:#244740;padding:9px 2px;gap:4px;font-size:16px}
+#party-seven .look-tabs button small{display:flex;align-items:center;gap:6px;font-size:13px;color:#46685e;line-height:1.3}
+#party-seven .look-tabs button small:after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)}
+#party-seven .look-tabs button b{max-width:100%;line-height:1.35;font-size:16px}
+html:has(.closet[open]),body:has(.closet[open]){overflow:hidden;overscroll-behavior:none}
+#party-seven .closet{margin:auto auto 0;width:min(100%,570px);max-width:100%;max-height:min(90vh,780px);max-height:min(90svh,780px);border:0;background:#fffdf7;color:#183d37;border-radius:24px 24px 0 0;padding:12px clamp(10px,3vw,20px) calc(env(safe-area-inset-bottom,0px) + 14px);overflow:hidden;overscroll-behavior:none}
+#party-seven .closet[open]{display:flex;flex-direction:column;gap:10px}
+#party-seven .closet :is(.closet-head,.look-tabs){flex:none}
+#party-seven .closet::backdrop{background:#14322e77}
+#party-seven .closet-head{display:flex;align-items:center;gap:6px}
+#party-seven .closet-head canvas{width:58px;height:58px;flex-shrink:0;background:#fff0c3;border-radius:18px}
+#party-seven .closet-head b{font-size:15px;flex:1;min-width:0;line-height:1.4;text-wrap:balance;outline:none}
+#party-seven .closet-head b span{display:inline-block;white-space:nowrap}
+#party-seven .closet-head b span+span::before{content:"·";padding-inline:5px;color:#7f9889}
+#party-seven .closet-head button{min-height:46px;flex:none;padding:8px 15px}
+#party-seven .closet .look-tabs button[aria-pressed=true]{color:white;background:#224941;border-color:#224941;font-weight:700}
+#party-seven .looks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:max-content;align-content:start;min-height:0;gap:7px;overflow:auto;overflow-anchor:none;overscroll-behavior:none;touch-action:pan-y;scroll-padding:4px;padding:4px}
+#party-seven .looks button{display:flex;flex-direction:column;position:relative;justify-content:center;align-items:center;gap:1px;font-size:14px;font-weight:600;border:1px solid #ece9dc;border-radius:14px;background:#faf7ef;min-width:0;padding:3px 2px 8px;touch-action:pan-y}
+#party-seven .looks button span{flex:none;line-height:1.38;max-width:100%}
+#party-seven .looks button canvas{flex:none;min-width:0;width:100%;height:auto;aspect-ratio:1;max-width:78px;pointer-events:none}
+@media(max-height:460px){#party-seven .closet[open]{max-height:97svh;gap:6px;padding-block:7px}#party-seven .closet-head canvas{height:44px;width:44px}}
+#party-seven .looks button[aria-pressed=true]{border-color:#397b64;box-shadow:0 0 0 2px #397b64;background:#e1f3e3}
+#party-seven .looks button[aria-pressed=true]::after{content:'✓';font-weight:bold;color:#216045;position:absolute;top:2px;right:5px}
+#party-seven .tailor input[type=range]{min-height:42px;width:100%}
+@media(min-width:530px){#party-seven .looks{grid-template-columns:repeat(6,minmax(0,1fr))}#party-seven .closet{margin:auto;border-radius:24px}}
+@media(prefers-reduced-motion:no-preference){#party-seven .closet[open]{animation:riseWard .19s ease-out}@keyframes riseWard{from{transform:translateY(35px);opacity:.3}}}
+#party-seven .aim-row:has([data-act="ring:5"]){display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(60px,1fr);gap:5px}
+#party-seven .aim-row:has([data-act="ring:5"]) .game-btn{min-width:0;min-height:44px;padding:4px 1px;gap:3px}
+#party-seven .aim-row:has([data-act="ring:5"]) .primary{grid-column:4;grid-row:1/3;align-self:stretch}
+#party-seven .shape-pick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;margin:3px 0}
+#party-seven .shape-pick button{display:block;padding:0 1px;min-height:44px;border-radius:11px;font-size:14px;letter-spacing:-.04em;font-weight:670;background:#edf2ed;touch-action:manipulation}
+#party-seven .shape-pick button[aria-pressed="true"]{color:#fff;background:#224941}
+#party-seven .pad .paints{grid-template-columns:repeat(6,minmax(0,1fr))}
+#party-seven .pad .paints button{min-height:44px;touch-action:manipulation}
+#party-seven .paperboard canvas.touch{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#party-seven .tools button{touch-action:manipulation}
+@media(max-width:365px){#party-seven .shape-pick button{font-size:13px}}
+@media(min-width:680px){#party-seven .pad .paints{grid-template-columns:repeat(12,1fr)}}
+@media(orientation:landscape) and (max-height:575px){#party-seven .pad .paints{grid-template-columns:repeat(6,1fr)}}

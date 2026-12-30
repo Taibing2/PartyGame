@@ -1,0 +1,24 @@
+name: taitouwan
+services:
+  game:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    init: true
+    restart: unless-stopped
+    ports:
+      - '127.0.0.1:3187:3187'
+    volumes:
+      - party-data:/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    environment:
+      PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:?请在 .env 填写实际 HTTPS 地址}
+      INVITE_CODE: ${INVITE_CODE:-}
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+volumes:
+  party-data:
